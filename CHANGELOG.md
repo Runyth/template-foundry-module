@@ -4,6 +4,31 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-11-16
+
+### Added
+
+- `sync.exclude` selectors in `runyth.config.json`: exact paths, globs such as
+  `tools/lib/**`, and `package.json#scripts.<key>` pointers let a repository
+  keep bespoke tools, scripts, and documents while still tracking the standard.
+- `format.exclude` selectors so generated files (runtime graphs, content
+  indexes, bundled entries) are not rewritten by the formatting gate.
+- A self-target guard in `template-sync.mjs`: the template source can never be
+  used as its own sync target.
+- The Runyth source notice in every template tool and contract test.
+
+### Changed
+
+- `.gitignore` is applied with the new `merge-ignore` mode: repository lines
+  stay, template lines live in a managed block, and template lines that are
+  later dropped are carried back into the repository section instead of being
+  silently un-ignored.
+- The sync workflow gates the pending standard on an ephemeral local snapshot,
+  then resets it before creating the signed API commit, so release pipelines
+  that require a clean revision can run inside the gate.
+- The sync workflow checks out the full commit graph and tags, because staged
+  source archives reconstruct Git history.
+
 ## [1.1.5] - 2026-11-16
 
 ### Changed
