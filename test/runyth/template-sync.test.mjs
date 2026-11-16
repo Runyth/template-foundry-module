@@ -226,3 +226,16 @@ test("merge-ignore creates the ignore file when the target has none", async (t) 
   assert.ok(content.includes("node_modules/\n"));
   assert.ok(content.includes("*.out\n"));
 });
+
+test("the shipped template manifest declares merge-ignore for .gitignore", async (t) => {
+  const manifest = JSON.parse(await readFile(new URL("../../.runyth/template-managed.json", import.meta.url), "utf8"));
+  const modes = new Set(manifest.entries.map((entry) => entry.mode));
+  for (const mode of modes) {
+    assert.ok(
+      ["replace", "replace-tree", "sync-tree", "merge-ignore", "merge-package"].includes(mode),
+      `unknown manifest mode: ${mode}`,
+    );
+  }
+  const gitignore = manifest.entries.find((entry) => entry.path === ".gitignore");
+  assert.equal(gitignore.mode, "merge-ignore", "repositories keep unmanaged ignore lines");
+});
