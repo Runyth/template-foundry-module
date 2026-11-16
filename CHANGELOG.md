@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-16
+
+### Fixed
+
+- Keep the template version in `runyth.config.json` in step with `module.json`
+  when running `npm run version:set`, with a regression test. Modules without a
+  `runyth.config.json` are unaffected.
+
 ## [1.1.1] - 2026-11-16
 
 - Document the organization-wide direct-commit contribution flow now that pull
