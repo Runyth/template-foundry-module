@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-11-16
+
+### Fixed
+
+- Only advance `runyth.config.json`'s template version from `version:set` in
+  the source template; module repositories keep their recorded template
+  version. The version-contract test now distinguishes the two roles.
+
 ## [1.1.2] - 2026-11-16
 
 ### Fixed

@@ -23,8 +23,10 @@ await writeFile(path.join(PROJECT_ROOT, "package.json"), stableJson(packageJson)
 await writeFile(path.join(PROJECT_ROOT, "package-lock.json"), stableJson(lock));
 if (hasConfig) {
   const config = await readJson("runyth.config.json");
-  config.template.version = version;
-  await writeFile(configPath, stableJson(config));
+  if (config.template?.source === true) {
+    config.template.version = version;
+    await writeFile(configPath, stableJson(config));
+  }
 }
 const hasCatalog = await pathExists(path.join(PROJECT_ROOT, "packs/catalog.json"));
 console.log(`Set module version to ${version}. Update CHANGELOG.md${hasCatalog ? " and packs/catalog.json content versions" : ""} separately.`);

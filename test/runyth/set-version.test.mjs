@@ -8,9 +8,8 @@ import { promisify } from "node:util";
 
 const run = promisify(execFile);
 
-test("version:set keeps the manifest, package files, and template config in step", async (t) => {
+async function fixture(source) {
   const root = await mkdtemp(path.join(tmpdir(), "runyth-version-"));
-  t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, "tools/lib"), { recursive: true });
   for (const file of ["tools/set-version.mjs", "tools/lib/project.mjs", "tools/lib/text.mjs"]) {
     await cp(new URL(`../../${file}`, import.meta.url), path.join(root, file));
@@ -24,19 +23,42 @@ test("version:set keeps the manifest, package files, and template config in step
   await writeFile(path.join(root, "package.json"), JSON.stringify({ name: "demo", version: "1.0.0" }));
   await writeFile(path.join(root, "package-lock.json"), JSON.stringify({ version: "1.0.0", packages: { "": { version: "1.0.0" } } }));
   await writeFile(path.join(root, "runyth.config.json"), JSON.stringify({
-    template: { repository: "Runyth/template-foundry-module", source: true, version: "1.0.0" },
+    template: { repository: "Runyth/template-foundry-module", source, version: "1.1.0" },
   }));
+  return root;
+}
 
-  await run(process.execPath, [path.join(root, "tools/set-version.mjs"), "2.3.4"]);
+async function setVersion(root, version) {
+  await run(process.execPath, [path.join(root, "tools/set-version.mjs"), version]);
+  const read = async (file) => JSON.parse(await readFile(path.join(root, file), "utf8"));
+  return {
+    manifest: await read("module.json"),
+    packageJson: await read("package.json"),
+    lock: await read("package-lock.json"),
+    config: await read("runyth.config.json"),
+  };
+}
 
-  const manifest = JSON.parse(await readFile(path.join(root, "module.json"), "utf8"));
-  const packageJson = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-  const lock = JSON.parse(await readFile(path.join(root, "package-lock.json"), "utf8"));
-  const config = JSON.parse(await readFile(path.join(root, "runyth.config.json"), "utf8"));
+test("version:set keeps the manifest, package files, and source template config in step", async (t) => {
+  const root = await fixture(true);
+  t.after(() => rm(root, { recursive: true, force: true }));
+
+  const { manifest, packageJson, lock, config } = await setVersion(root, "2.3.4");
+
   assert.equal(manifest.version, "2.3.4");
   assert.equal(packageJson.version, "2.3.4");
   assert.equal(lock.version, "2.3.4");
   assert.equal(lock.packages[""].version, "2.3.4");
   assert.equal(config.template.version, "2.3.4");
   assert.equal(manifest.download, "https://github.com/Runyth/demo/releases/download/v2.3.4/demo-v2.3.4-mod.zip");
+});
+
+test("version:set leaves a module's recorded template version alone", async (t) => {
+  const root = await fixture(false);
+  t.after(() => rm(root, { recursive: true, force: true }));
+
+  const { manifest, config } = await setVersion(root, "2.3.4");
+
+  assert.equal(manifest.version, "2.3.4");
+  assert.equal(config.template.version, "1.1.0");
 });
