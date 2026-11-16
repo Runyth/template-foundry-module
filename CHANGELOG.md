@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-11-16
+
+### Changed
+
+- `template-sync.mjs` rewritten as an importable `applyTemplate({ source, root })` API with a
+  `--root` CLI flag; it now refuses to run against a target without `runyth.config.json`
+  (bootstrapping is explicit, not accidental).
+- New `sync.exclude` selectors in the target `runyth.config.json` protect bespoke files from
+  `replace`, `replace-tree`, and `sync-tree` modes; exact paths and `path/**` globs are
+  supported, and `package.json#scripts.<key>` protects individual npm scripts under
+  `merge-package`.
+- `.gitignore` switched from `replace` to the new `merge-ignore` mode: repository-specific
+  ignore lines are preserved, template additions land in a clearly marked
+  `# --- Runyth template managed (begin)/(end) ---` block, and entries the template later
+  drops are carried into the repository section instead of vanishing.
+
 ## [1.1.4] - 2026-11-16
 
 ### Added

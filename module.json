@@ -13,7 +13,7 @@
     "verified": "13"
   },
   "description": "Production repository template for Runyth Foundry VTT modules.",
-  "download": "https://github.com/Runyth/template-foundry-module/releases/download/v1.1.4/foundry-module-template-v1.1.4-mod.zip",
+  "download": "https://github.com/Runyth/template-foundry-module/releases/download/v1.1.5/foundry-module-template-v1.1.5-mod.zip",
   "esmodules": [
     "scripts/main.js"
   ],
@@ -38,5 +38,5 @@
   ],
   "title": "Runyth Foundry Module Template",
   "url": "https://github.com/Runyth/template-foundry-module",
-  "version": "1.1.4"
+  "version": "1.1.5"
 }
