@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-16
+
+- Adopt the canonical Runyth archive contract: `-mod`, `-src`, and `-doc`
+  archives with SHA-256 checksums.
+- Add file-by-file `sync-tree` synchronization, the managed-path manifest, and
+  direct bot commits.
+- Gate every synchronization in the workflow before the bot commit; no-op runs
+  create no commit.
+- Retire Dependabot automation and repair repository/branch bootstrapping.
+- Document the gated synchronization flow and its commit policy.
+
 ## [1.0.0] - 2026-07-26
 
 - Establish the Runyth Foundry module repository standard.
