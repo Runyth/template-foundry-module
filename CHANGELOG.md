@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.7] - 2026-11-16
+
+### Fixed
+
+- The `CI` workflow checks out the complete commit graph and tags, so release
+  pipelines that reconstruct Git history pass inside the gate.
+
+### Changed
+
+- `docs/TEMPLATE_SYNC.md` documents the `merge-ignore` mode, the
+  repository-side `sync.exclude` and `format.exclude` controls, the gate
+  snapshot, and `--root`.
+
 ## [1.1.6] - 2026-11-16
 
 ### Added
