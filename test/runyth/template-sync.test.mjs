@@ -229,6 +229,23 @@ test("merge-ignore creates the ignore file when the target has none", async (t) 
   assert.ok(content.includes("*.out\n"));
 });
 
+test("applyTemplate refuses to use the template source as its own target", async (t) => {
+  const base = await mkdtemp(path.join(tmpdir(), "runyth-sync-self-"));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const source = path.join(base, "source");
+  const sourceFiles = defaultSource();
+  await makeTree(source, {
+    ...sourceFiles,
+    ".runyth/template-managed.json": JSON.stringify({ schemaVersion: 1, entries: JSON.parse(sourceFiles[".runyth/template-managed.json"]) }, null, 2),
+    "runyth.config.json": JSON.stringify({ schemaVersion: 1, template: { repository: "Runyth/template-test", source: true, version: "9.9.9" } }, null, 2),
+  });
+  await assert.rejects(
+    () => applyTemplate({ source, root: source }),
+    /The template source cannot be its own target\./,
+  );
+  assert.ok((await readFile(path.join(source, "AGENTS.md"), "utf8")).includes("template agents"));
+});
+
 test("the shipped template manifest declares merge-ignore for .gitignore", async (t) => {
   const manifest = JSON.parse(await readFile(new URL("../../.runyth/template-managed.json", import.meta.url), "utf8"));
   const modes = new Set(manifest.entries.map((entry) => entry.mode));

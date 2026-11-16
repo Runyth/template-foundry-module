@@ -74,6 +74,9 @@ export async function applyTemplate({ source: sourceArgument, root: rootArgument
   if (!(await pathExists(templateConfigPath)) || !(await pathExists(path.join(source, ".runyth/template-managed.json")))) {
     throw new Error("The template source must contain runyth.config.json and .runyth/template-managed.json.");
   }
+  if (source === path.resolve(root)) {
+    throw new Error("The template source cannot be its own target.");
+  }
   const manifest = await json(path.join(source, ".runyth/template-managed.json"));
   const sourceConfig = await json(path.join(source, "runyth.config.json"));
 
