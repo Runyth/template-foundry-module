@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-11-16
+
+### Added
+
+- Create synchronization commits through GitHub's commit API so they are
+  authored by `github-actions[bot]` and signed by GitHub without storing a
+  signing key. The helper batches additions and deletions in groups of 100 and
+  advances the expected head between batches.
+
+### Fixed
+
+- Detect managed changes from the full working tree, including untracked files,
+  instead of `git diff` alone.
+- Reject symlinks, submodule changes, file-mode changes, and unresolved
+  conflicts rather than silently omitting them from an API commit.
+
 ## [1.1.3] - 2026-11-16
 
 ### Fixed
