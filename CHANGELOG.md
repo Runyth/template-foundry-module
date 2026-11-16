@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-16
+
+- Document the organization-wide direct-commit contribution flow now that pull
+  requests are disabled.
+- Remove the retired template-sync token path from the source archive
+  exclusions.
+
 ## [1.1.0] - 2026-11-16
 
 - Adopt the canonical Runyth archive contract: `-mod`, `-src`, and `-doc`
